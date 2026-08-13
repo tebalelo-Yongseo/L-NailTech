@@ -1,376 +1,278 @@
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500&family=League+Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 
-/* ===========================================================
-             MAKING  VARIABLES & BASICS
-  ===========================================================*/
+/* =========================================================
+   RESET & GLOBAL STYLES
+========================================================= */
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    list-style: none;
-    text-decoration: none;
-    border: none;
-    resize: none;
 }
 
-:root{
-   --color-primary: #fff;
-   --color-secondary: #e86ed6;
-   --color-tertiary: #777;
-   --color-text: #111;
-   --shadow: 0 2px 40 8px rgba(15, 15, 15, .15);
-   --transition: all .4s ease-in-out;
-
-   --width-lg: 85%;
-   --width-sm: 95%;
-
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    font-family: 'Dancing Script', cursive;
-    font-family: 'League Spartan', sans-serif;
-    color: var(--color-text);
-    line-height: 1.7;
-    overflow-x: hidden;
-    height: 111vh;
-}
-::-webkit-scrollbar{
-
-    height: .5rem;
-    width: .5rem;
-}
-::-webkit-scrollbar-track{
-    background-color: var(--color-primary);
-}
-::-webkit-scrollbar-thumb{
-    background-color: var(--color-secondary);
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
 }
 
-img{
-    display: block;
+img {
     width: 100%;
-    object-fit: cover;
+    display: block;
 }
-a{
-    color: var(--color-text);
 
+a {
+    text-decoration: none;
+    color: inherit;
 }
-span{
-    font-size: .9rem;
 
+ul {
+    list-style: none;
 }
-h1,h2,h3,h4{
-    line-height: 1.2;
+
+button,
+input,
+textarea {
+    font: inherit;
 }
-h1{
-    font-size: 2rem;
-}
-h2{
-    font-size: 2rem;
-}
-h3{
-    font-size: 1,6rem;
-}
-h4{
-    font-size: 1,3rem;
-}
-h5{
-    font-size: 1rem;
-}
-.container{
+
+.container {
+    width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
-    width: var(--width-lg);
 }
-section{
-    padding: 6rem 0 3rem;
+
+section {
+    padding: 80px 0;
 }
-section h5{
+
+.title {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 50px;
 }
-.title{
-    text-align: center;
-    margin-bottom: 4rem;
+
+.title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
 }
-.title h2{
-    font-size: 3.5rem;
-    font-weight: 400;
-    text-transform: capitalize;
-    font-family: 'Dancing Script', cursive;
-    color: var(--color-secondary);
+
+.btn {
     display: inline-block;
-    position: relative;
-}
-.title h2::before{
-    position: relative;
-    content: '';
-    bottom: -33%;
-    left: 0;
-    transform: translateY(-50%);
-    width: 8rem;
-    height: .1rem;
-    background: var(--color-secondary);
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
 
 /* ===========================================================
                                NAVBAR
   ===========================================================*/
 
- nav{
-    background: var(--color-text);
-    color: var(--color-primary) !important;
- } 
- .logo{
-    color: var(--color-primary);
-    padding: 1rem 0;
- }
- .logo div:first-child{
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 2rem;
-    line-height: 1;
- }
- .logo div:first-child span{
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--color-secondary);
- }
- .logo div:last-child {
-    line-height: 1;
-    text-transform: uppercase;
-    font-size: .7rem;
-    letter-spacing: .23rem;
-    color: #999;
- }
- .nav-container{
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nav-container {
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
- }
-  nav .navlist{
+}
+
+/* Logo */
+
+.logo {
     display: flex;
-  }
- nav .navlist li{
-    text-transform: uppercase;
-    font-size: .9rem;
+    flex-direction: column;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.logo div:first-child {
+    font-size: 1.5rem;
+}
+
+.logo span {
+    font-weight: normal;
+}
+
+.logo div:last-child {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+}
+
+/* Navigation */
+
+.navlist {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navlist a {
+    font-size: 0.95rem;
+    transition: 0.3s ease;
+}
+
+.navlist a:hover,
+.navlist a.active {
+    text-decoration: underline;
+}
+
+/* Icons */
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-icons span {
     cursor: pointer;
-    z-index: 111;
- }
-  nav .navlist li a{
-    color: var(--color-primary);
-    padding: 2rem ;
-    position: relative;
- }
- .navlist li a::before{
-   content: '';
-   position: absolute;
-   top: 0;
-   left: 0;
-   background: var(--color-secondary); 
-   height: 0%;
-   width: 100%;
-   border-bottom: .2rem solid var(--color-primary);
-   z-index: -1;
-   transition: var(--transition);
-   opacity: 0;
-   visibility: hidden;
- }
- .navlist li a:hover::before,
- .navlist li a:active::before
- {
-  height: 95%;
-   opacity: 1;
-   visibility: visible;
- }
- .menu-btn .lnr{
-    font-size: 1.1rem;
+    font-size: 1.2rem;
+}
+
+.menu-btn {
     display: none;
- }
- .nav-icons{
-    display: flex;
-    gap: 2rem;
- }
- .nav-icons .lnr{
-    font-size: 1.1rem; 
-    cursor: pointer;
- }
-  .nav-icons .lnr:hover{
-   color: var(--color-secondary);  
- }
+}
 
  /* ===========================================================
                              Home
   ===========================================================*/
-.home{
+.home {
     padding: 0;
+    margin-top: 80px;
 }
-  .home .slide1{
-    background: url(images/nail8.jpg);
-    background-position: center;
-    background-size: cover;
-    height: 100vh;
-    width: 100%;  
+
+.home-container {
+    width: 100%;
 }
- .home .slide2{
-    background: url(images/nail7.jpg);
-    background-position: center;
-    background-size: cover;
-    height: 100vh;
-    width: 100%; 
+
+.swiper {
+    width: 100%;
+    height: 650px;
 }
-.home .swiper-slide{
+
+.swiper-slide {
     position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background-size: cover;
+    background-position: center;
 }
-.home .swiper-slide .content{
-    position: absolute;
-    transform: translate(20%, 50%);
-    max-width: 550px;
+
+/* Slide backgrounds */
+
+.slide1 {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("Images/nail7.jpg");
 }
-.home h1{
+
+.slide2 {
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("Images/nail6.jpg");
+}
+
+/* Hero content */
+
+.home .content {
+    max-width: 600px;
+    color: #fff;
+}
+
+.home .content h1 {
     font-size: 3.5rem;
-    text-transform: capitalize;
-    font-weight: 800;
-    color: var(--color-primary);
+    line-height: 1.15;
+    margin-bottom: 20px;
 }
-.home .content p{
-     margin: 2rem 0 1rem;
-    color: var(--color-tertiary);
+
+.home .content p {
     font-size: 1.1rem;
-    font-size: 1rem;
+    margin-bottom: 30px;
 }
-.home .home-search input{
-    height: 4rem;
-    width: 25rem;
-    border-radius: 3rem;
-    padding: 1rem 1.6rem;
-    padding-left: 1.9rem;
-}
-.home .home-search .btn{
-    padding: 1rem 1.6rem;
-    height: 4rem;
-   -webkit-text-stroke-width: 4rem;
-    width: 4rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0 50% 50% 50%;
-    position: relative;
-    left: -4rem;
-    background: var(--color-secondary);
-    color: var(--color-primary);
-}.home .search .lnr{
-    font-size: 1rem;
-    font-weight: 700;
-}
-.home .swiper-button-next.swiper-button-disabled,
-.home .swiper-button-prev.swiper-button-disabled
-{
-  opacity: 1;
-}
-.home .swiper-button-next::after{
-    color: var(--color-primary);
-    background: var(--color-secondary);
-    font-size: 2rem;
-    font-weight: 900;
-    height: 7rem;
-    width: 7rem;
-    background-repeat: round;
-    border-radius: 50%;
-    position: absolute;
-    bottom: -9rem;
-    right:-3.5rem;
+
+/* Search */
+
+.home-search {
     display: flex;
-    align-items: center;
-    justify-content: center; 
+    max-width: 500px;
 }
-.home .swiper-button-prev::after{
-    color: var(--color-primary);
-    background: var(--color-secondary);
-    font-size: 2rem;
-    font-weight: 900;
-    height: 7rem;
-    width: 7rem;
-    background-repeat: round;
-    border-radius: 50%;
-    position: absolute;
-    bottom: -9rem;
-    left:-3.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center; 
+
+.home-search input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    outline: none;
+}
+
+.home-search .btn {
+    padding: 15px 20px;
+}
+
+/* Swiper arrows */
+
+.swiper-button-next,
+.swiper-button-prev {
+    color: #fff;
 }
 
   /* ===========================================================
                              About
   ===========================================================*/
-.about-container .right{
- position: relative;
-}
-.about-container .right::before{
- content: '';   
- position: absolute;
- height:100%;
- width:  100%;
- top: -3rem;
- right: -9rem;
 
- z-index:1;
-}
-.about-container{
-    display:grid;
-    grid-template-columns: 2fr 1fr; 
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
 }
 
-.about-container .left{
-    background: url(Images/nail7.jpg);
-    height: 100vh;
-    width: 100%;
-    z-index: 11;
-    position: relative;
+.about .content {
+    max-width: 550px;
 }
-.about-container .left .content{
-    position:absolute;
-    top: 33%;
-    left: 8.8rem;
-    max-width: 19rem;
-}
-.about-container .title{
+
+.about .title {
     text-align: left;
-    margin-bottom: 0;
+    margin-bottom: 25px;
 }
-.about-container .title h2{
-    font-size: 2rem;
-    font-weight: 900;
-    margin-bottom: 2rem;
-    color: var(--color-text)
+
+.about .content p {
+    margin-bottom: 20px;
 }
-.about-container .left h2::before{
-    top:-1.2rem;
+
+.about .btn {
+    margin-top: 10px;
 }
-.about-container .content p{
-    color: var(--color-tertiary);
+
+.about .image {
+    overflow: hidden;
 }
-.about-container .btn{
-    background: none;
-    color: var(--color-secondary);
-    font-size: .9rem;
-    font-weight: 700;
-}
-.about-container .right .image{
-    position:relative;
-    margin-top: 4rem;
-    margin-bottom: 4rem;
-    margin-left: -9rem;
-    z-index: -1;
-}
-.about-container .right .image img{
-    border-radius: -5rem;
-    max-width: 500px;
-    box-shadow: var(--shadow)
+
+.about .image img {
+    height: 500px;
+    object-fit: cover;
 }
   /*===========================================================
                       SERVICES
@@ -626,10 +528,280 @@ section h5{
                             Salon     
   ===========================================================*/
 
+.salon {
+    background-color: #f8f8f8;
+}
 
+.salon-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.salon-image {
+    overflow: hidden;
+}
+
+.salon-image img {
+    height: 450px;
+    object-fit: cover;
+}
+
+.salon-content h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.salon-content p {
+    margin-bottom: 25px;
+}
 
 
 
   /* ===========================================================
                             Testimonials
   ===========================================================*/
+  .testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.testimonial {
+    padding: 35px 25px;
+    text-align: center;
+    background-color: #f8f8f8;
+}
+
+.testimonial > span:first-child {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.testimonial p {
+    margin-bottom: 20px;
+}
+
+.testimonial h3 {
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   EXPERTS
+========================================================= */
+
+.experts {
+    background-color: #f8f8f8;
+}
+
+.experts-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.expert {
+    background-color: #fff;
+    text-align: center;
+}
+
+.expert-image {
+    overflow: hidden;
+}
+
+.expert-image img {
+    height: 350px;
+    object-fit: cover;
+}
+
+.expert-content {
+    padding: 20px;
+}
+
+.expert-content h3 {
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.contact-content h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    margin-top: 30px;
+}
+
+.contact-info p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    padding-top: 50px;
+    background-color: #222;
+    color: #fff;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .navlist {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        background-color: #fff;
+        display: none;
+    }
+
+    .navlist.active {
+        display: flex;
+    }
+
+    .navlist li {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about-container,
+    .salon-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-container,
+    .experts-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .home .content h1 {
+        font-size: 2.8rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 0;
+    }
+
+    .swiper {
+        height: 550px;
+    }
+
+    .swiper-slide {
+        padding: 0 6%;
+    }
+
+    .home .content h1 {
+        font-size: 2.2rem;
+    }
+
+    .home .content p {
+        font-size: 1rem;
+    }
+
+    .testimonial-container,
+    .experts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
